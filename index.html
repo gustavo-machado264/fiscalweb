@@ -1,14 +1,187 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sistema de Lançamentos e Cálculo Fiscal</title>
+    <title>FiscalWeb - Sistema de Gestão Fiscal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <style>
+        /* Reset básico e configurações globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cor-principal: #2c7be5;
+            --cor-secundaria: #f5f7fa;
+            --cor-texto: #333;
+            --cor-borda: #d1d7e0;
+            --cor-card: #ffffff;
+            --cor-hover: #1a68d1;
+            --cor-pdf: #e74c3c;
+            --cor-excel: #27ae60;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f9fbfd;
+            color: var(--cor-texto);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--cor-principal);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-grow: 1;
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--cor-principal);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: #666;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            min-width: 180px;
+        }
+
+        .btn-primary {
+            background-color: var(--cor-principal);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--cor-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--cor-principal);
+            border: 2px solid var(--cor-principal);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--cor-secundaria);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .btn {
+                padding: 0.75rem 1.5rem;
+                min-width: 160px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -17,238 +190,25 @@
         <div class="nav-container">
             <h1 class="logo">FiscalWeb</h1>
             <ul class="nav-links">
-                <li><a href="#cadastro">Cadastro</a></li>
-                <li><a href="#lancamento">Lançamento</a></li>
-                <li><a href="#dashboard">Dashboard</a></li>
-                <li><a href="#relatorios">Relatórios</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#contato">Contato</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Seção: Cadastro de Empresas e Clientes -->
-    <section id="cadastro" class="section">
-        <div class="container">
-            <h2>Cadastro de Empresas e Clientes</h2>
-            <form class="form-cadastro">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="nome">Nome</label>
-                        <input type="text" id="nome" placeholder="Nome da empresa ou cliente" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="cnpj-cpf">CNPJ/CPF</label>
-                        <input type="text" id="cnpj-cpf" placeholder="00.000.000/0000-00" required />
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="endereco">Endereço</label>
-                        <input type="text" id="endereco" placeholder="Rua, número, bairro, cidade" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="regime">Regime Tributário</label>
-                        <select id="regime" required>
-                            <option value="">Selecione</option>
-                            <option value="simples">Simples Nacional</option>
-                            <option value="presumido">Lucro Presumido</option>
-                            <option value="real">Lucro Real</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" placeholder="exemplo@email.com" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="telefone">Telefone</label>
-                        <input type="tel" id="telefone" placeholder="(00) 00000-0000" required />
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary">Salvar Cadastro</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Seção: Lançamento de Notas Fiscais -->
-    <section id="lancamento" class="section">
-        <div class="container">
-            <h2>Lançamento de Notas Fiscais</h2>
-            <form class="form-lancamento">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="tipo">Tipo</label>
-                        <select id="tipo" required>
-                            <option value="">Selecione</option>
-                            <option value="entrada">Entrada</option>
-                            <option value="saida">Saída</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="data">Data</label>
-                        <input type="date" id="data" required />
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="numero-nota">Número da Nota</label>
-                        <input type="text" id="numero-nota" placeholder="Ex: 12345" required />
-                    </div>
-                    <div class="form-group">
-                        <label for="valor">Valor (R$)</label>
-                        <input type="number" id="valor" step="0.01" min="0" placeholder="0,00" required />
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="empresa-relacionada">Empresa Relacionada</label>
-                    <select id="empresa-relacionada" required>
-                        <option value="">Selecione uma empresa</option>
-                        <option value="emp1">Empresa A</option>
-                        <option value="emp2">Empresa B</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="descricao">Descrição</label>
-                    <textarea id="descricao" rows="3" placeholder="Detalhes da nota fiscal"></textarea>
-                </div>
-                <button type="submit" class="btn btn-primary">Salvar Nota</button>
-            </form>
-        </div>
-    </section>
-
-    <!-- Seção: Dashboard -->
-<!-- Seção: Dashboard -->
-<section id="dashboard" class="section">
-  <div class="container">
-    <h2>Dashboard Fiscal</h2>
-    <div class="filtro-dashboard">
-      <label for="mes">Mês</label>
-      <select id="mes">
-        <option value="01">Janeiro</option>
-        <option value="02">Fevereiro</option>
-        <option value="03">Março</option>
-        <option value="04">Abril</option>
-        <option value="05">Maio</option>
-        <option value="06">Junho</option>
-        <option value="07">Julho</option>
-        <option value="08">Agosto</option>
-        <option value="09">Setembro</option>
-        <option value="10">Outubro</option>
-        <option value="11">Novembro</option>
-        <option value="12">Dezembro</option>
-      </select>
-      <label for="ano">Ano</label>
-      <select id="ano">
-        <option value="2025">2025</option>
-        <option value="2024">2024</option>
-        <option value="2023">2023</option>
-        <option value="2022">2022</option>
-        <option value="2021">2021</option>
-        <option value="2020">2020</option>
-        <option value="2019">2019</option>
-        <option value="2018">2018</option>
-        <option value="2017">2017</option>
-        <option value="2016">2016</option>
-        <option value="2015">2015</option>
-        <option value="2014">2014</option>
-        <option value="2013">2013</option>
-        <option value="2012">2012</option>
-        <option value="2011">2011</option>
-        <option value="2010">2010</option>
-        <option value="2009">2009</option>
-        <option value="2008">2008</option>
-        <option value="2007">2007</option>
-        <option value="2006">2006</option>
-        <option value="2005">2005</option>
-        <option value="2004">2004</option>
-        <option value="2003">2003</option>
-        <option value="2002">2002</option>
-        <option value="2001">2001</option>
-        <option value="2000">2000</option>
-      </select>
-    </div>
-
-    <div class="cards-grid">
-      <!-- Faturamento -->
-      <div class="card">
-        <h3>Faturamento Mensal</h3>
-        <p class="valor">R$ 45.800,00</p>
-      </div>
-
-      <!-- Impostos Detalhados -->
-      <div class="card">
-        <h3>ISS</h3>
-        <p class="valor">R$ 2.290,00</p>
-        <small>(5% sobre serviços)</small>
-      </div>
-      <div class="card">
-        <h3>IRPJ</h3>
-        <p class="valor">R$ 2.061,00</p>
-        <small>(4,5% - Lucro Presumido)</small>
-      </div>
-      <div class="card">
-        <h3>CSLL</h3>
-        <p class="valor">R$ 1.145,00</p>
-        <small>(2,5%)</small>
-      </div>
-      <div class="card">
-        <h3>PIS</h3>
-        <p class="valor">R$ 458,00</p>
-        <small>(1%)</small>
-      </div>
-      <div class="card">
-        <h3>COFINS</h3>
-        <p class="valor">R$ 2.061,00</p>
-        <small>(4,5%)</small>
-      </div>
-      <div class="card">
-        <h3>INSS Patronal</h3>
-        <p class="valor">R$ 1.145,00</p>
-        <small>(2,5% sobre faturamento)</small>
-      </div>
-      <div class="card">
-        <h3>ICMS</h3>
-        <p class="valor">R$ 0,00</p>
-        <small>(Não aplicável - Serviços)</small>
-      </div>
-
-      <!-- Total de Impostos -->
-      <div class="card total">
-        <h3>Total de Impostos</h3>
-        <p class="valor">R$ 9.160,00</p>
-        <small>(20% do faturamento)</small>
-      </div>
-
-      <!-- Lucro Estimado -->
-      <div class="card lucro">
-        <h3>Lucro Estimado</h3>
-        <p class="valor">R$ 36.640,00</p>
-        <small>(Faturamento - Impostos)</small>
-      </div>
-    </div>
-  </div>
-</section>
-
-    <!-- Seção: Relatórios -->
-    <section id="relatorios" class="section">
-        <div class="container">
-            <h2>Relatórios Gerados</h2>
-            <div class="relatorio-item">
-                <span>Relatório Mensal - Outubro/2025</span>
-                <div class="acoes-relatorio">
-                    <button class="btn btn-export pdf">Exportar PDF</button>
-                    <button class="btn btn-export excel">Exportar Excel</button>
-                </div>
-            </div>
-            <div class="relatorio-item">
-                <span>Relatório de Impostos - Setembro/2025</span>
-                <div class="acoes-relatorio">
-                    <button class="btn btn-export pdf">Exportar PDF</button>
-                    <button class="btn btn-export excel">Exportar Excel</button>
-                </div>
+    <!-- Conteúdo Principal -->
+    <main class="hero">
+        <div class="hero-content">
+            <h1>FiscalWeb</h1>
+            <p>Sistema completo para gestão fiscal, lançamentos contábeis e cálculo de impostos. Simplifique a contabilidade da sua empresa.</p>
+            
+            <div class="btn-container">
+                <a href="login.html" class="btn btn-primary">Fazer Login</a>
+                <a href="cadastro.html" class="btn btn-secondary">Cadastrar Empresa</a>
             </div>
         </div>
-    </section>
+    </main>
 
     <!-- Rodapé -->
     <footer class="footer">
@@ -257,5 +217,4 @@
         </div>
     </footer>
 </body>
-
 </html>
